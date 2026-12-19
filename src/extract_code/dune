@@ -3,9 +3,9 @@
  (libraries odoc_model odoc_loader))
 
 (rule
- (targets odoc_extract.ml)
+ (targets interface_iterator.ml)
  (deps
-  (:x odoc_extract.cppo.ml))
+  (:x interface_iterator.cppo.ml))
  (enabled_if
   (not %{ocaml-config:ox}))
  (action
