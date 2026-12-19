@@ -1,0 +1,16 @@
+(library
+ (name odoc_extract)
+ (libraries odoc_model odoc_loader))
+
+(rule
+ (targets odoc_extract.ml)
+ (deps
+  (:x odoc_extract.cppo.ml))
+ (enabled_if
+  (not %{ocaml-config:ox}))
+ (action
+  (chdir
+   %{workspace_root}
+   (run %{bin:cppo} -V OCAML:%{ocaml_version} %{x} -o %{targets}))))
+
+

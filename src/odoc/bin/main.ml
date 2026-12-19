@@ -1719,7 +1719,7 @@ end
 
 module Extract_code = struct
   let extract dst input line_directives names warnings_options =
-    Extract_code.extract ~dst ~input ~line_directives ~names ~warnings_options
+    Odoc_extract.extract ~dst ~input ~line_directives ~names ~warnings_options
 
   let line_directives =
     let doc = "Whether to include line directives in the output file" in
